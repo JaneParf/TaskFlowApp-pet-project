@@ -1,38 +1,21 @@
-
 import React from 'react';
-import axios from 'axios';
 import './App.css';
+import ProjectList from './components/ProjectList';
 
 const API_URL = 'http://localhost:8080/api';
 
 function App() {
-    const [healthStatus, setHealthStatus] = React.useState<string>('Проверяем...');
-
-    const checkBackend = async () => {
-        try {
-            const response = await axios.get(`${API_URL}/health`);
-            setHealthStatus(`✅ Backend работает: ${response.data.message}`);
-        } catch (error) {
-            setHealthStatus('❌ Backend недоступен');
-        }
-    };
-
-    React.useEffect(() => {
-        checkBackend();
-    }, []);
-
     return (
-        <div className="App">
+        <div>
             <header className="App-header">
-                <h1>🚀 TaskFlow</h1>
-                <p>Платформа управления задачами</p>
-                <div>
-                    <p>{healthStatus}</p>
-                    <button onClick={checkBackend}>Проверить подключение</button>
-                </div>
+                <h1>🚀 TaskFlow Backend Health</h1>
             </header>
+
+            {/* !!! ВСТАВЛЯЕМ НОВЫЙ КОМПОНЕНТ !!! */}
+            <ProjectList />
+            {/* ---------------------------------- */}
         </div>
-    );
+    )
 }
 
 export default App;
